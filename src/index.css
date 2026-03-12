@@ -1,0 +1,57 @@
+/* Import Premium Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* Tailwind v4 Import */
+@import "tailwindcss";
+
+/* Custom Theme Variables 
+  These define the luxury aesthetic for the entire site.
+*/
+@theme {
+  --color-brand-gold: #c5a059;
+  --color-brand-gold-hover: #b08d4b;
+  --color-luxury-dark: #1a1a1a;
+  --color-luxury-light: #fcfcfc;
+  --color-surface: #ffffff;
+  --color-subtle-gray: #f3f3f3;
+  
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+/* Global Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-luxury-light);
+    color: var(--color-luxury-dark);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Make all headings use the elegant serif font by default */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+  }
+
+  /* Custom highlight color when a user selects text */
+  ::selection {
+    background-color: var(--color-brand-gold);
+    color: var(--color-surface);
+  }
+}
+
+/* Hide scrollbar for clean horizontal scrolling areas (like the gallery) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
